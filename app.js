@@ -32,7 +32,7 @@ async function init(){try{const r=await fetch('./data/bank.json',{cache:'no-cach
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('grade').onchange=unitOptions;$('sound').onclick=speak;$('check').onclick=submit;$('next').onclick=()=>pick(false);$('answer').onkeydown=e=>{if(e.key==='Enter')($('next').hidden?$('check'):$('next')).click()};
 $('unknown').onclick=()=>{if(!q)return;recordAttempt(false);addWeak();$('feedback').className='bad';$('feedback').innerHTML=`已加入重点复习。答案：<b>${q.answer}</b>`;finish()};
-$('startToday').onclick=()=>{show('learn');pick(Object.keys(S.weak).length>0)};
+$('startToday').onclick=()=>{show('learn');pick(false)};
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>lastActive=Date.now(),{passive:true}));
 setInterval(()=>{if(!document.hidden&&Date.now()-lastActive<=60000){const d=ensureDay();if(!S.stats.days.includes(d))S.stats.days.push(d);S.stats.sec+=10;save();refresh()}},10000);
 $('backup').onclick=()=>download('英语学习小径-备份.json',JSON.stringify(S,null,2));
